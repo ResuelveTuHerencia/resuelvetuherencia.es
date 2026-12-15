@@ -1,6 +1,5 @@
-// Datos objetivos de cada localidad: municipios de la Comunidad de Madrid con más de 2.000
+// Datos objetivos de cada localidad: municipios de la Comunidad de Madrid con más de 2.000 habitantes a ≤ 50 km en línea recta de Lozoyuela (40.9259 N, -3.6176 O).
 // Población: padrón INE (cifras de la Comunidad de Madrid / INE 2022-2025), redondeadas; las 15 superan con holgura los 2.000 hab. Mínimos: Bustarviejo 2.870, La Cabrera 2.880.
-// Descartados: Buitrago del Lozoya (1.967 hab., <2.000). Venturada (2.622 hab.) cumpliría el criterio pero quedó fuera del corte de 15.
 // Descartados: Buitrago del Lozoya (1.967 hab., <2.000). Venturada (2.622 hab.) cumpliría el criterio pero quedó fuera del corte de 15.
 export interface LocalidadBase {
   slug: string; // subdominio: <slug>.resuelvetuherencia.es
