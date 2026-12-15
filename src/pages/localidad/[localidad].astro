@@ -2,9 +2,10 @@
 import RootLayout from "../../layouts/RootLayout.astro";
 import Navbar from "../../components/common/Navbar.astro";
 import Footer from "../../components/common/Footer.astro";
+import Icon from "../../components/localidad/Icon.astro";
 import { localidades } from "../../data/localidades";
 import { servicios } from "../../data/servicios";
-import { SITE_URL } from "../../data/site";
+import { SITE_URL, CONTACT } from "../../data/site";
 
 // Cada localidad se sirve en /localidad/<slug>.
 export function getStaticPaths() {
@@ -18,13 +19,28 @@ if (!loc) throw new Error(`Localidad no encontrada: ${slug}`);
 const title = `Gestión de Herencias en ${loc.nombre} | Resuelve Tu Herencia`;
 const description = `Tramitación de herencias e Impuesto de Sucesiones para vecinos de ${loc.nombre}. Gestión integral, presupuesto cerrado y sesión diagnóstica gratuita.`;
 const otras = localidades.filter((l) => l.slug !== loc.slug);
+const habR = Math.round(loc.poblacion / 100) * 100;
+const hab = habR >= 1000 ? `${Math.floor(habR / 1000)}.${String(habR % 1000).padStart(3, '0')}` : String(habR);
+
+const pasos = [
+  { titulo: 'Primer contacto y documentación', icono: 'doc' },
+  { titulo: 'Impuestos y reparto de bienes', icono: 'calc' },
+  { titulo: 'Inmuebles e inscripción', icono: 'home' },
+];
+const servicioIcono: Record<string, string> = {
+  'tramitacion-herencia-madrid': 'doc',
+  'impuesto-sucesiones-madrid': 'calc',
+  'plusvalia-municipal-herencia-madrid': 'home',
+  'herencia-sin-testamento-madrid': 'scale',
+};
+const confianza = ['Sesión diagnóstica gratuita', 'Presupuesto cerrado', 'Gestión 100 % en remoto', 'Oficina en Lozoyuela'];
 
 const schema = {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "Service",
-      "@id": `${loc.url}/#service`,
+      "@id": `${loc.url}#service`,
       "name": `Gestión de herencias en ${loc.nombre}`,
       "description": description,
       "url": loc.url,
@@ -45,64 +61,230 @@ const schema = {
 
 <RootLayout title={title} description={description} faqItems={loc.faqs} canonical={loc.url}>
   <Navbar />
-  <main class="bg-secondary">
+  <main id="top">
     <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
 
-    <article class="section-container py-16 lg:py-20 max-w-3xl">
-      <nav aria-label="Ruta de navegación" class="mb-8 text-xs text-primary/60">
-        <a href={SITE_URL} class="hover:text-gold">Inicio</a>
-        <span aria-hidden="true"> / </span>
-        <span class="text-primary/80">Herencias en {loc.nombre}</span>
-      </nav>
+    <!-- 1. HERO -->
+    <section class="relative overflow-hidden bg-secondary">
+      <div class="pointer-events-none absolute right-0 top-0 h-[600px] w-[600px] -translate-y-24 translate-x-24 rounded-full bg-gold/5 blur-[100px]"></div>
+      <div class="pointer-events-none absolute bottom-0 left-0 h-[400px] w-[400px] -translate-x-24 translate-y-24 rounded-full bg-primary/5 blur-[80px]"></div>
 
-      <h1 class="mb-6 font-serif text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-primary">
-        Gestión de herencias en {loc.nombre}
-      </h1>
-      <p class="mb-4 text-base sm:text-lg leading-relaxed text-primary/80">{loc.contexto}</p>
-      <p class="mb-12 text-sm text-primary/60">
-        Nuestra oficina está en Lozoyuela, a unos {loc.distanciaKm} km de {loc.nombre}, y atendemos también en remoto.
-      </p>
+      <div class="section-container relative z-10 grid items-center gap-12 py-14 lg:grid-cols-12 lg:gap-14 lg:py-24">
+        <div class="animate-fade-in-up lg:col-span-7">
+          <nav aria-label="Ruta de navegación" class="mb-6 text-xs text-primary/60">
+            <a href="/" class="hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold">Inicio</a>
+            <span aria-hidden="true"> / </span>
+            <span class="text-primary/80">Herencias en {loc.nombre}</span>
+          </nav>
+          <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-gold/20 bg-gold/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-gold-dark sm:text-sm">
+            <span class="h-2 w-2 rounded-full bg-gold"></span>
+            A {loc.distanciaKm} km de nuestra oficina
+          </div>
+          <h1 class="mb-6 font-serif text-4xl font-bold leading-[1.1] text-primary [text-wrap:balance] sm:text-5xl lg:text-6xl">
+            Gestión de herencias en <span class="text-gold">{loc.nombre}</span>
+          </h1>
+          <p class="mb-8 max-w-xl text-lg leading-relaxed text-primary/75 sm:text-xl">{loc.contexto}</p>
 
-      <section class="mb-10">
-        <h2 class="mb-3 font-serif text-2xl font-bold text-primary">Tu herencia en {loc.nombre}, sin complicaciones</h2>
-        {loc.parrafos.map((p) => <p class="mb-4 text-sm sm:text-base leading-relaxed text-primary/75">{p}</p>)}
-      </section>
+          <div class="mb-8 flex flex-col gap-3 sm:flex-row">
+            <a href="/contacto" class="btn-primary inline-flex min-h-[48px] items-center justify-center gap-2 px-8 text-center text-xs shadow-lg shadow-gold/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 sm:text-sm">
+              Solicitar sesión gratuita <Icon name="arrow" class="h-4 w-4" />
+            </a>
+            <a href={CONTACT.phoneHref} aria-label={`Llamar al ${CONTACT.phoneDisplay}`} class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border-2 border-primary/20 px-6 text-sm font-semibold text-primary transition-colors duration-300 hover:border-gold hover:text-gold-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2">
+              <Icon name="phone" class="h-[18px] w-[18px]" /> {CONTACT.phoneDisplay}
+            </a>
+          </div>
 
-      <section class="mb-12">
-        <h2 class="mb-6 font-serif text-2xl font-bold text-primary">Preguntas frecuentes en {loc.nombre}</h2>
-        <div class="space-y-4">
+          <ul class="flex flex-wrap gap-x-5 gap-y-2 text-sm text-primary/70">
+            {confianza.map((t) => (
+              <li class="inline-flex items-center gap-1.5"><Icon name="check" class="h-4 w-4 text-gold-dark" />{t}</li>
+            ))}
+          </ul>
+        </div>
+
+        <aside class="animate-fade-in-up lg:col-span-5" aria-label={`Tu caso en ${loc.nombre}`}>
+          <div class="rounded-2xl border border-gold/30 bg-white p-6 shadow-xl shadow-primary/5 sm:p-8">
+            <p class="mb-1 text-xs font-semibold uppercase tracking-[0.2em] text-gold-dark">Tu caso en {loc.nombre}</p>
+            <h2 class="mb-5 font-serif text-2xl font-bold text-primary">Sesión diagnóstica gratuita</h2>
+            <ul class="mb-6 space-y-3 text-sm text-primary/75 sm:text-base">
+              <li class="flex gap-3"><Icon name="check" class="mt-0.5 h-5 w-5 shrink-0 text-gold-dark" />Revisamos herederos, bienes y si existe testamento</li>
+              <li class="flex gap-3"><Icon name="check" class="mt-0.5 h-5 w-5 shrink-0 text-gold-dark" />Te explicamos los pasos, plazos e impuestos aplicables</li>
+              <li class="flex gap-3"><Icon name="check" class="mt-0.5 h-5 w-5 shrink-0 text-gold-dark" />Recibes un presupuesto cerrado, sin compromiso</li>
+            </ul>
+            <a href="/contacto" class="btn-primary flex min-h-[48px] w-full items-center justify-center text-center text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 sm:text-sm">Reservar mi sesión</a>
+            <a href={CONTACT.whatsappHref} target="_blank" rel="noopener noreferrer" class="mt-3 flex min-h-[44px] items-center justify-center gap-2 rounded-full text-sm font-semibold text-primary/70 transition-colors hover:text-gold-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold">
+              <Icon name="chat" class="h-[18px] w-[18px]" /> o escríbenos por WhatsApp
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 2. BARRA DE DATOS -->
+    <section class="border-y border-primary/10 bg-white" aria-label="Datos clave">
+      <dl class="section-container grid grid-cols-2 gap-y-6 py-8 text-center lg:grid-cols-4 lg:divide-x lg:divide-primary/10">
+        <div class="px-4"><dt class="order-2 text-xs uppercase tracking-wider text-primary/60">hasta nuestra oficina</dt><dd class="font-serif text-3xl font-bold tabular-nums [font-variant-numeric:lining-nums_tabular-nums] text-gold-dark">{loc.distanciaKm} km</dd></div>
+        <div class="px-4"><dt class="text-xs uppercase tracking-wider text-primary/60">habitantes en {loc.nombre}</dt><dd class="font-serif text-3xl font-bold tabular-nums [font-variant-numeric:lining-nums_tabular-nums] text-gold-dark">~{hab}</dd></div>
+        <div class="px-4"><dt class="text-xs uppercase tracking-wider text-primary/60">formato de atención</dt><dd class="font-serif text-2xl font-bold leading-9 text-gold-dark">Remoto o presencial</dd></div>
+        <div class="px-4"><dt class="text-xs uppercase tracking-wider text-primary/60">ámbito fiscal</dt><dd class="font-serif text-2xl font-bold leading-9 text-gold-dark">Com. de Madrid</dd></div>
+      </dl>
+    </section>
+
+    <!-- 3. PROCESO -->
+    <section class="bg-secondary py-16 lg:py-24">
+      <div class="section-container max-w-6xl">
+        <div class="mx-auto mb-12 max-w-2xl text-center">
+          <p class="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-gold-dark">El proceso</p>
+          <h2 class="font-serif text-3xl font-bold text-primary [text-wrap:balance] lg:text-4xl">Cómo llevamos tu herencia en {loc.nombre}</h2>
+        </div>
+        <ol class="grid gap-6 lg:grid-cols-3 lg:gap-8">
+          {loc.parrafos.map((p, i) => (
+            <li class="group relative rounded-2xl border border-primary/10 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-gold/40 hover:shadow-lg sm:p-8">
+              <div class="mb-5 flex items-center justify-between">
+                <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-gold/10 text-gold-dark"><Icon name={pasos[i]?.icono ?? 'doc'} class="h-6 w-6" /></span>
+                <span class="font-serif text-4xl font-bold text-gold/30 [font-variant-numeric:lining-nums]">{String(i + 1).padStart(2, '0')}</span>
+              </div>
+              <h3 class="mb-3 font-serif text-xl font-bold text-primary">{pasos[i]?.titulo}</h3>
+              <p class="text-base leading-7 text-primary/75">{p}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- 4. SERVICIOS -->
+    <section class="bg-primary py-16 text-secondary lg:py-24">
+      <div class="section-container max-w-6xl">
+        <div class="mx-auto mb-12 max-w-2xl text-center">
+          <p class="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-gold">Servicios</p>
+          <h2 class="font-serif text-3xl font-bold [text-wrap:balance] lg:text-4xl">Todo lo que necesitas, en un solo despacho</h2>
+        </div>
+        <ul class="grid gap-6 sm:grid-cols-2">
+          {servicios.map((s) => (
+            <li class="group relative rounded-2xl bg-white p-6 text-primary shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl sm:p-8">
+              <span class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-gold/10 text-gold-dark"><Icon name={servicioIcono[s.slug] ?? 'doc'} class="h-6 w-6" /></span>
+              <h3 class="mb-2 font-serif text-xl font-bold">
+                <a href={`/${s.slug}`} class="after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-gold">{s.h1}</a>
+              </h3>
+              <p class="mb-4 line-clamp-2 text-sm leading-6 text-primary/70 sm:text-base">{s.description}</p>
+              <span class="inline-flex items-center gap-1 text-sm font-semibold text-gold-dark">Ver servicio <Icon name="arrow" class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" /></span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- 5. OFICINA -->
+    <section class="bg-white py-16 lg:py-24">
+      <div class="section-container grid max-w-6xl items-center gap-10 lg:grid-cols-2 lg:gap-16">
+        <div>
+          <p class="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-gold-dark">Cerca de ti</p>
+          <h2 class="mb-4 font-serif text-3xl font-bold text-primary [text-wrap:balance] lg:text-4xl">Vecinos de {loc.nombre}, atendidos desde Lozoyuela</h2>
+          <p class="text-base leading-7 text-primary/75">Nuestra oficina está a unos {loc.distanciaKm} km de {loc.nombre}, en plena Sierra Norte. Puedes venir a vernos o hacerlo todo a distancia: coordinamos la documentación y la firma en notaría por ti.</p>
+        </div>
+        <div class="rounded-2xl border border-gold/30 bg-secondary p-6 sm:p-8">
+          <svg viewBox="0 0 320 70" class="mb-6 w-full" aria-hidden="true">
+            <line x1="30" y1="35" x2="290" y2="35" stroke="#c5a059" stroke-width="2" stroke-dasharray="6 6" />
+            <circle cx="30" cy="35" r="9" fill="#0a1c31" /><circle cx="290" cy="35" r="9" fill="#c5a059" />
+            <text x="160" y="24" text-anchor="middle" font-size="13" fill="#0a1c31" font-family="Inter, sans-serif">≈ {loc.distanciaKm} km</text>
+            <text x="30" y="62" text-anchor="middle" font-size="11" fill="#0a1c31" font-family="Inter, sans-serif">{loc.nombre.length > 18 ? 'Tu localidad' : loc.nombre}</text>
+            <text x="290" y="62" text-anchor="middle" font-size="11" fill="#0a1c31" font-family="Inter, sans-serif">Lozoyuela</text>
+          </svg>
+          <p class="mb-1 flex items-center gap-2 font-semibold text-primary"><Icon name="pin" class="h-5 w-5 text-gold-dark" /> Oficina en Lozoyuela</p>
+          <p class="mb-4 pl-7 text-sm text-primary/70">{CONTACT.address}</p>
+          <div class="flex flex-col gap-3 sm:flex-row">
+            <a href={CONTACT.mapsHref} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border-2 border-primary/20 px-5 text-sm font-semibold text-primary transition-colors hover:border-gold hover:text-gold-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold">Cómo llegar</a>
+            <a href={CONTACT.phoneHref} aria-label={`Llamar al ${CONTACT.phoneDisplay}`} class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border-2 border-primary/20 px-5 text-sm font-semibold text-primary transition-colors hover:border-gold hover:text-gold-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"><Icon name="phone" class="h-[18px] w-[18px]" /> {CONTACT.phoneDisplay}</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FAQ -->
+    <section class="bg-secondary py-16 lg:py-24">
+      <div class="section-container grid max-w-6xl gap-10 lg:grid-cols-12 lg:gap-16">
+        <div class="lg:col-span-4">
+          <div class="lg:sticky lg:top-28">
+            <p class="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-gold-dark">Preguntas frecuentes</p>
+            <h2 class="mb-4 font-serif text-3xl font-bold text-primary [text-wrap:balance] lg:text-4xl">Dudas habituales en {loc.nombre}</h2>
+            <p class="text-base leading-7 text-primary/70">¿Otra duda? <a href={CONTACT.whatsappHref} target="_blank" rel="noopener noreferrer" class="font-semibold text-gold-dark underline underline-offset-4 hover:text-gold">Escríbenos por WhatsApp</a>.</p>
+          </div>
+        </div>
+        <div class="space-y-4 lg:col-span-8">
           {loc.faqs.map((faq) => (
-            <details class="group rounded-xl border border-gold/20 bg-white p-4 sm:p-5 shadow-sm open:border-gold/60">
-              <summary class="cursor-pointer text-primary font-semibold text-base select-none">{faq.question}</summary>
-              <p class="mt-3 text-sm sm:text-base leading-relaxed text-primary/70">{faq.answer}</p>
+            <details class="faq group rounded-2xl border border-primary/10 bg-white shadow-sm transition-colors open:border-gold/50 open:bg-gold/5">
+              <summary class="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 rounded-2xl p-5 text-base font-semibold text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:p-6">
+                {faq.question}
+                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gold/10 text-gold-dark transition-transform duration-300 group-open:rotate-45"><Icon name="plus" class="h-4 w-4" /></span>
+              </summary>
+              <p class="px-5 pb-5 text-base leading-7 text-primary/75 sm:px-6 sm:pb-6">{faq.answer}</p>
             </details>
           ))}
         </div>
-      </section>
-
-      <div class="rounded-2xl border-2 border-gold bg-white p-6 sm:p-8 text-center shadow-md">
-        <p class="mb-5 font-serif text-xl font-bold text-primary">Sesión diagnóstica gratuita para vecinos de {loc.nombre}</p>
-        <a href={`${SITE_URL}/contacto`} class="btn-primary inline-block px-8 py-4 text-xs sm:text-sm">SOLICITAR SESIÓN GRATUITA</a>
       </div>
+    </section>
 
-      <nav aria-label="Servicios" class="mt-12">
-        <h2 class="mb-4 font-serif text-xl font-bold text-primary">Nuestros servicios</h2>
-        <ul class="grid gap-3 sm:grid-cols-2">
-          {servicios.map((s) => (
-            <li><a href={`${SITE_URL}/${s.slug}`} class="block rounded-lg border border-primary/10 bg-white p-4 text-sm font-semibold text-primary hover:border-gold/50">{s.h1}</a></li>
-          ))}
-        </ul>
-      </nav>
+    <!-- 7. CTA FINAL -->
+    <section id="cta-final" class="relative overflow-hidden bg-primary py-16 text-center text-secondary lg:py-24">
+      <div class="pointer-events-none absolute left-1/2 top-0 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold/10 blur-[100px]"></div>
+      <div class="section-container relative z-10 max-w-3xl">
+        <p class="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-gold">Da el primer paso</p>
+        <h2 class="mb-4 font-serif text-3xl font-bold [text-wrap:balance] lg:text-4xl">Sesión diagnóstica gratuita para vecinos de {loc.nombre}</h2>
+        <p class="mx-auto mb-8 max-w-xl text-base leading-7 text-secondary/75">Cuéntanos tu caso y te decimos qué hay que hacer, en qué orden y cuánto costaría, con presupuesto cerrado.</p>
+        <div class="flex flex-col justify-center gap-3 sm:flex-row">
+          <a href="/contacto" class="btn-primary inline-flex min-h-[48px] items-center justify-center gap-2 px-8 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-primary sm:text-sm">Solicitar sesión gratuita <Icon name="arrow" class="h-4 w-4" /></a>
+          <a href={CONTACT.phoneHref} aria-label={`Llamar al ${CONTACT.phoneDisplay}`} class="btn-outline inline-flex min-h-[48px] items-center justify-center gap-2 px-6 text-xs sm:text-sm"><Icon name="phone" class="h-[18px] w-[18px]" /> {CONTACT.phoneDisplay}</a>
+        </div>
+      </div>
+    </section>
 
-      <nav aria-label="Otras localidades" class="mt-12">
-        <h2 class="mb-4 font-serif text-xl font-bold text-primary">Atendemos también en</h2>
-        <ul class="flex flex-wrap gap-2 text-xs">
+    <!-- 8. OTRAS LOCALIDADES -->
+    <section class="bg-secondary py-14">
+      <div class="section-container max-w-6xl">
+        <h2 class="mb-5 font-serif text-xl font-bold text-primary">Atendemos también en</h2>
+        <ul class="flex flex-wrap gap-2">
           {otras.map((o) => (
-            <li><a href={o.url} class="inline-block rounded-full border border-primary/15 bg-white px-3 py-1.5 text-primary hover:border-gold/60">{o.nombre}</a></li>
+            <li><a href={o.url} class="inline-flex min-h-[44px] items-center rounded-full border border-primary/15 bg-white px-4 text-sm text-primary transition-colors hover:border-gold/60 hover:text-gold-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold">{o.nombre}</a></li>
           ))}
         </ul>
-      </nav>
-    </article>
+      </div>
+    </section>
   </main>
+
   <Footer />
+
+  <!-- Barra CTA fija en móvil: aparece tras el hero y se oculta al llegar al CTA final -->
+  <div id="sticky-cta" class="fixed inset-x-0 bottom-0 z-[990] translate-y-full border-t border-gold/30 bg-white/95 p-3 shadow-[0_-8px_24px_rgba(10,28,49,0.12)] backdrop-blur transition-transform duration-300 md:hidden" aria-hidden="true">
+    <div class="flex gap-2">
+      <a href={CONTACT.phoneHref} tabindex="-1" aria-label={`Llamar al ${CONTACT.phoneDisplay}`} class="flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-full border-2 border-primary/20 text-sm font-semibold text-primary"><Icon name="phone" class="h-[18px] w-[18px]" /> Llamar</a>
+      <a href="/contacto" tabindex="-1" class="btn-primary flex min-h-[48px] flex-[2] items-center justify-center text-center text-xs">Sesión gratuita</a>
+    </div>
+  </div>
+
+  <style is:global>
+    details.faq summary::-webkit-details-marker { display: none; }
+    @media (max-width: 767px) {
+      .whatsapp-btn-container { bottom: 5.5rem !important; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-fade-in-up { animation: none; }
+      #sticky-cta, details.faq span { transition: none; }
+    }
+  </style>
+
+  <script>
+    const bar = document.getElementById('sticky-cta');
+    const hero = document.querySelector('main > section');
+    const final = document.getElementById('cta-final');
+    if (bar && hero && final && 'IntersectionObserver' in window) {
+      let heroVisible = true, finalVisible = false;
+      const update = () => {
+        const show = !heroVisible && !finalVisible;
+        bar.classList.toggle('translate-y-full', !show);
+        bar.setAttribute('aria-hidden', String(!show));
+        bar.querySelectorAll('a').forEach((a) => a.setAttribute('tabindex', show ? '0' : '-1'));
+      };
+      new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; update(); }).observe(hero);
+      new IntersectionObserver(([e]) => { finalVisible = e.isIntersecting; update(); }).observe(final);
+    }
+  </script>
 </RootLayout>
