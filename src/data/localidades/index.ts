@@ -5,7 +5,7 @@ import { grupoB } from './grupo-b';
 
 export interface Localidad extends LocalidadBase, Omit<LocalidadContenido, 'slug'> {
   distanciaKm: number;
-  /** URL canónica en subdominio */
+  /** URL canónica: resuelvetuherencia.es/localidad/<slug> */
   url: string;
 }
 
@@ -23,7 +23,7 @@ export const localidades: Localidad[] = localidadesBase
       parrafos: c.parrafos,
       faqs: c.faqs,
       distanciaKm: Math.round(distanciaKm(LOZOYUELA, b)),
-      url: `https://${b.slug}.${ROOT_DOMAIN}`,
+      url: `https://${ROOT_DOMAIN}/localidad/${b.slug}`,
     };
   })
   .sort((a, b) => a.distanciaKm - b.distanciaKm);

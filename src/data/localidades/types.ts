@@ -1,4 +1,4 @@
-// Esquema de las páginas por localidad (subdominio <slug>.resuelvetuherencia.es).
+// Esquema de las páginas por localidad (resuelvetuherencia.es/localidad/<slug>).
 export interface LocalidadFAQ {
   question: string;
   answer: string;

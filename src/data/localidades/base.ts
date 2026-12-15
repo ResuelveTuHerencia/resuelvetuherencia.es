@@ -2,7 +2,7 @@
 // Población: padrón INE (cifras de la Comunidad de Madrid / INE 2022-2025), redondeadas; las 15 superan con holgura los 2.000 hab. Mínimos: Bustarviejo 2.870, La Cabrera 2.880.
 // Descartados: Buitrago del Lozoya (1.967 hab., <2.000). Venturada (2.622 hab.) cumpliría el criterio pero quedó fuera del corte de 15.
 export interface LocalidadBase {
-  slug: string; // subdominio: <slug>.resuelvetuherencia.es
+  slug: string; // ruta: resuelvetuherencia.es/localidad/<slug>
   nombre: string;
   lat: number;
   lon: number;

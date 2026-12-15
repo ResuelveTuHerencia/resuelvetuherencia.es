@@ -13,7 +13,7 @@ export default defineConfig({
     tailwind(),
     // Las anclas de la home (/servicios, /faq...) canonicalizan a "/": no se listan en el sitemap
     sitemap({
-      filter: (page) => !/\/(inicio|servicios|herramientas|sobre-nosotros|faq)$/.test(page) && !page.includes('/localidades/'),
+      filter: (page) => !/\/(inicio|servicios|herramientas|sobre-nosotros|faq)$/.test(page),
     }),
   ]
 });
