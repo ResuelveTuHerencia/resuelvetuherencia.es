@@ -1,0 +1,109 @@
+---
+import RootLayout from "../../layouts/RootLayout.astro";
+import Navbar from "../../components/common/Navbar.astro";
+import Footer from "../../components/common/Footer.astro";
+import { localidades } from "../../data/localidades";
+import { servicios } from "../../data/servicios";
+import { SITE_URL } from "../../data/site";
+
+// Cada localidad se sirve en <slug>.resuelvetuherencia.es (reescritura en vercel.json)
+// y también en /localidades/<slug>, cuyo canonical apunta al subdominio.
+export function getStaticPaths() {
+  return localidades.map((l) => ({ params: { localidad: l.slug } }));
+}
+
+const { localidad: slug } = Astro.params;
+const loc = localidades.find((l) => l.slug === slug);
+if (!loc) throw new Error(`Localidad no encontrada: ${slug}`);
+
+const title = `Gestión de Herencias en ${loc.nombre} | Resuelve Tu Herencia`;
+const description = `Tramitación de herencias e Impuesto de Sucesiones para vecinos de ${loc.nombre}. Gestión integral, presupuesto cerrado y sesión diagnóstica gratuita.`;
+const otras = localidades.filter((l) => l.slug !== loc.slug);
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": `${loc.url}/#service`,
+      "name": `Gestión de herencias en ${loc.nombre}`,
+      "description": description,
+      "url": loc.url,
+      "serviceType": "Gestión Legal y Fiscal de Sucesiones",
+      "provider": { "@id": `${SITE_URL}/#organization` },
+      "areaServed": { "@type": "City", "name": loc.nombre, "containedInPlace": { "@type": "AdministrativeArea", "name": "Comunidad de Madrid" } }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Inicio", "item": `${SITE_URL}/` },
+        { "@type": "ListItem", "position": 2, "name": `Herencias en ${loc.nombre}`, "item": loc.url }
+      ]
+    }
+  ]
+};
+---
+
+<RootLayout title={title} description={description} faqItems={loc.faqs} canonical={loc.url}>
+  <Navbar />
+  <main class="bg-secondary">
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
+
+    <article class="section-container py-16 lg:py-20 max-w-3xl">
+      <nav aria-label="Ruta de navegación" class="mb-8 text-xs text-primary/60">
+        <a href={SITE_URL} class="hover:text-gold">Inicio</a>
+        <span aria-hidden="true"> / </span>
+        <span class="text-primary/80">Herencias en {loc.nombre}</span>
+      </nav>
+
+      <h1 class="mb-6 font-serif text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-primary">
+        Gestión de herencias en {loc.nombre}
+      </h1>
+      <p class="mb-4 text-base sm:text-lg leading-relaxed text-primary/80">{loc.contexto}</p>
+      <p class="mb-12 text-sm text-primary/60">
+        Nuestra oficina está en Lozoyuela, a unos {loc.distanciaKm} km de {loc.nombre}, y atendemos también en remoto.
+      </p>
+
+      <section class="mb-10">
+        <h2 class="mb-3 font-serif text-2xl font-bold text-primary">Tu herencia en {loc.nombre}, sin complicaciones</h2>
+        {loc.parrafos.map((p) => <p class="mb-4 text-sm sm:text-base leading-relaxed text-primary/75">{p}</p>)}
+      </section>
+
+      <section class="mb-12">
+        <h2 class="mb-6 font-serif text-2xl font-bold text-primary">Preguntas frecuentes en {loc.nombre}</h2>
+        <div class="space-y-4">
+          {loc.faqs.map((faq) => (
+            <details class="group rounded-xl border border-gold/20 bg-white p-4 sm:p-5 shadow-sm open:border-gold/60">
+              <summary class="cursor-pointer text-primary font-semibold text-base select-none">{faq.question}</summary>
+              <p class="mt-3 text-sm sm:text-base leading-relaxed text-primary/70">{faq.answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <div class="rounded-2xl border-2 border-gold bg-white p-6 sm:p-8 text-center shadow-md">
+        <p class="mb-5 font-serif text-xl font-bold text-primary">Sesión diagnóstica gratuita para vecinos de {loc.nombre}</p>
+        <a href={`${SITE_URL}/contacto`} class="btn-primary inline-block px-8 py-4 text-xs sm:text-sm">SOLICITAR SESIÓN GRATUITA</a>
+      </div>
+
+      <nav aria-label="Servicios" class="mt-12">
+        <h2 class="mb-4 font-serif text-xl font-bold text-primary">Nuestros servicios</h2>
+        <ul class="grid gap-3 sm:grid-cols-2">
+          {servicios.map((s) => (
+            <li><a href={`${SITE_URL}/${s.slug}`} class="block rounded-lg border border-primary/10 bg-white p-4 text-sm font-semibold text-primary hover:border-gold/50">{s.h1}</a></li>
+          ))}
+        </ul>
+      </nav>
+
+      <nav aria-label="Otras localidades" class="mt-12">
+        <h2 class="mb-4 font-serif text-xl font-bold text-primary">Atendemos también en</h2>
+        <ul class="flex flex-wrap gap-2 text-xs">
+          {otras.map((o) => (
+            <li><a href={o.url} class="inline-block rounded-full border border-primary/15 bg-white px-3 py-1.5 text-primary hover:border-gold/60">{o.nombre}</a></li>
+          ))}
+        </ul>
+      </nav>
+    </article>
+  </main>
+  <Footer />
+</RootLayout>

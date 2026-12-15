@@ -16,9 +16,11 @@ interface Props {
   description: string;
   showFaqSchema?: boolean;
   faqItems?: FAQItem[];
+  /** URL canónica absoluta (p. ej. páginas de localidad en subdominio) */
+  canonical?: string;
 }
 
-const { title, description, showFaqSchema = false, faqItems } = Astro.props;
+const { title, description, showFaqSchema = false, faqItems, canonical } = Astro.props;
 
 // Secciones de la home que viven como anclas en "/": su canonical es siempre "/"
 // para no duplicar el mismo HTML bajo varias URLs.
@@ -26,7 +28,9 @@ const homeSections = ['inicio', 'servicios', 'herramientas', 'sobre-nosotros', '
 const currentPath = Astro.url.pathname.replace(/^\/|\/$/g, '');
 const isHomeSection = currentPath === '' || homeSections.includes(currentPath);
 
-const canonicalURL = isHomeSection
+const canonicalURL = canonical
+  ? new URL(canonical)
+  : isHomeSection
   ? new URL('/', SITE_URL)
   : new URL(`/${currentPath}`, SITE_URL);
 
