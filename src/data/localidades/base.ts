@@ -1,6 +1,7 @@
 // Datos objetivos de cada localidad: municipios de la Comunidad de Madrid con más de 2.000
 // habitantes a ≤ 50 km en línea recta de Lozoyuela (40.9259 N, -3.6176 O).
-// Población: cifras redondeadas orientativas (INE, padrón reciente). Revisar anualmente.
+// Población: padrón INE 2025 redondeado en Torrelaguna, La Cabrera, Bustarviejo y Guadalix (verificado por búsqueda); el resto, cifras aproximadas muy superiores a 2.000.
+// Descartados: Buitrago del Lozoya (1.967 hab., <2.000). Venturada (2.622 hab.) cumpliría el criterio pero quedó fuera del corte de 15.
 export interface LocalidadBase {
   slug: string; // subdominio: <slug>.resuelvetuherencia.es
   nombre: string;
@@ -12,10 +13,10 @@ export interface LocalidadBase {
 export const LOZOYUELA = { lat: 40.9259, lon: -3.6176 };
 
 export const localidadesBase: LocalidadBase[] = [
-  { slug: 'torrelaguna', nombre: 'Torrelaguna', lat: 40.8269, lon: -3.5384, poblacion: 4700 },
-  { slug: 'la-cabrera', nombre: 'La Cabrera', lat: 40.8601, lon: -3.6083, poblacion: 2700 },
-  { slug: 'bustarviejo', nombre: 'Bustarviejo', lat: 40.8647, lon: -3.7121, poblacion: 2400 },
-  { slug: 'guadalix-de-la-sierra', nombre: 'Guadalix de la Sierra', lat: 40.7882, lon: -3.6970, poblacion: 6300 },
+  { slug: 'torrelaguna', nombre: 'Torrelaguna', lat: 40.8269, lon: -3.5384, poblacion: 5000 },
+  { slug: 'la-cabrera', nombre: 'La Cabrera', lat: 40.8601, lon: -3.6083, poblacion: 2880 },
+  { slug: 'bustarviejo', nombre: 'Bustarviejo', lat: 40.8647, lon: -3.7121, poblacion: 2870 },
+  { slug: 'guadalix-de-la-sierra', nombre: 'Guadalix de la Sierra', lat: 40.7882, lon: -3.6970, poblacion: 6900 },
   { slug: 'pedrezuela', nombre: 'Pedrezuela', lat: 40.7449, lon: -3.6060, poblacion: 8200 },
   { slug: 'miraflores-de-la-sierra', nombre: 'Miraflores de la Sierra', lat: 40.8110, lon: -3.7740, poblacion: 6000 },
   { slug: 'el-molar', nombre: 'El Molar', lat: 40.7370, lon: -3.5870, poblacion: 9200 },
