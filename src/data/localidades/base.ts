@@ -1,6 +1,6 @@
 // Datos objetivos de cada localidad: municipios de la Comunidad de Madrid con más de 2.000
-// habitantes a ≤ 50 km en línea recta de Lozoyuela (40.9259 N, -3.6176 O).
-// Población: padrón INE 2025 redondeado en Torrelaguna, La Cabrera, Bustarviejo y Guadalix (verificado por búsqueda); el resto, cifras aproximadas muy superiores a 2.000.
+// Población: padrón INE (cifras de la Comunidad de Madrid / INE 2022-2025), redondeadas; las 15 superan con holgura los 2.000 hab. Mínimos: Bustarviejo 2.870, La Cabrera 2.880.
+// Descartados: Buitrago del Lozoya (1.967 hab., <2.000). Venturada (2.622 hab.) cumpliría el criterio pero quedó fuera del corte de 15.
 // Descartados: Buitrago del Lozoya (1.967 hab., <2.000). Venturada (2.622 hab.) cumpliría el criterio pero quedó fuera del corte de 15.
 export interface LocalidadBase {
   slug: string; // subdominio: <slug>.resuelvetuherencia.es
@@ -17,17 +17,17 @@ export const localidadesBase: LocalidadBase[] = [
   { slug: 'la-cabrera', nombre: 'La Cabrera', lat: 40.8601, lon: -3.6083, poblacion: 2880 },
   { slug: 'bustarviejo', nombre: 'Bustarviejo', lat: 40.8647, lon: -3.7121, poblacion: 2870 },
   { slug: 'guadalix-de-la-sierra', nombre: 'Guadalix de la Sierra', lat: 40.7882, lon: -3.6970, poblacion: 6900 },
-  { slug: 'pedrezuela', nombre: 'Pedrezuela', lat: 40.7449, lon: -3.6060, poblacion: 8200 },
-  { slug: 'miraflores-de-la-sierra', nombre: 'Miraflores de la Sierra', lat: 40.8110, lon: -3.7740, poblacion: 6000 },
-  { slug: 'el-molar', nombre: 'El Molar', lat: 40.7370, lon: -3.5870, poblacion: 9200 },
-  { slug: 'san-agustin-del-guadalix', nombre: 'San Agustín del Guadalix', lat: 40.6780, lon: -3.6130, poblacion: 13300 },
-  { slug: 'soto-del-real', nombre: 'Soto del Real', lat: 40.7570, lon: -3.7900, poblacion: 9000 },
-  { slug: 'manzanares-el-real', nombre: 'Manzanares el Real', lat: 40.7283, lon: -3.8628, poblacion: 9300 },
-  { slug: 'colmenar-viejo', nombre: 'Colmenar Viejo', lat: 40.6590, lon: -3.7670, poblacion: 49000 },
-  { slug: 'tres-cantos', nombre: 'Tres Cantos', lat: 40.6030, lon: -3.7070, poblacion: 48000 },
+  { slug: 'pedrezuela', nombre: 'Pedrezuela', lat: 40.7449, lon: -3.6060, poblacion: 6400 },
+  { slug: 'miraflores-de-la-sierra', nombre: 'Miraflores de la Sierra', lat: 40.8110, lon: -3.7740, poblacion: 6900 },
+  { slug: 'el-molar', nombre: 'El Molar', lat: 40.7370, lon: -3.5870, poblacion: 9800 },
+  { slug: 'san-agustin-del-guadalix', nombre: 'San Agustín del Guadalix', lat: 40.6780, lon: -3.6130, poblacion: 13650 },
+  { slug: 'soto-del-real', nombre: 'Soto del Real', lat: 40.7570, lon: -3.7900, poblacion: 9400 },
+  { slug: 'manzanares-el-real', nombre: 'Manzanares el Real', lat: 40.7283, lon: -3.8628, poblacion: 9670 },
+  { slug: 'colmenar-viejo', nombre: 'Colmenar Viejo', lat: 40.6590, lon: -3.7670, poblacion: 55200 },
+  { slug: 'tres-cantos', nombre: 'Tres Cantos', lat: 40.6030, lon: -3.7070, poblacion: 51500 },
   { slug: 'algete', nombre: 'Algete', lat: 40.5970, lon: -3.4970, poblacion: 21000 },
-  { slug: 'san-sebastian-de-los-reyes', nombre: 'San Sebastián de los Reyes', lat: 40.5486, lon: -3.6269, poblacion: 90000 },
-  { slug: 'alcobendas', nombre: 'Alcobendas', lat: 40.5475, lon: -3.6420, poblacion: 118000 },
+  { slug: 'san-sebastian-de-los-reyes', nombre: 'San Sebastián de los Reyes', lat: 40.5486, lon: -3.6269, poblacion: 92700 },
+  { slug: 'alcobendas', nombre: 'Alcobendas', lat: 40.5475, lon: -3.6420, poblacion: 119400 },
 ];
 
 export function distanciaKm(a: { lat: number; lon: number }, b: { lat: number; lon: number }): number {
